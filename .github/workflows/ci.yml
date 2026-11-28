@@ -63,6 +63,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Compose files are valid (with and without the local LLM)
+        run: |
+          docker compose config -q
+          docker compose -f docker-compose.yml -f docker-compose.llm.yml config -q
       - name: Build the image
         run: docker build -t clinic-agents:ci .
       - name: Run it and wait until it is healthy

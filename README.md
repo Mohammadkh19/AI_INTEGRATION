@@ -8,12 +8,15 @@ Patients write on **WhatsApp, SMS or voice**; the CPaaS sends everything to one 
 ## Run it
 
 ```bash
-docker compose up --build        # open http://localhost:8000
+docker compose up --build        # open http://localhost:8088  (other port: CLINIC_PORT=9000 in .env)
 # or, without Docker:
 pip install -r requirements.txt && uvicorn app:app --port 8000
 ```
 
 The page has guided demos, a phone mock-up, a live flow diagram, a reception console (a person answers a handed-off patient), metrics and a log.
+With a free local LLM (downloads Ollama and a model automatically, first start takes a few minutes):
+`docker compose -f docker-compose.yml -f docker-compose.llm.yml up --build`
+
 Tests: `python -m unittest discover -s tests -t .` and `python evaluate.py` (30 conversations in English, Arabic and Arabizi).
 
 ## Architecture
@@ -48,7 +51,7 @@ Works rule-based with no internet. Set one provider (see `.env.example`) and the
 |---|---|
 | Anthropic | `ANTHROPIC_API_KEY` |
 | OpenAI | `OPENAI_API_KEY` |
-| Ollama (local, free) | `CLINIC_LLM_PROVIDER=ollama` |
+| Ollama (local, free) | `docker-compose.llm.yml` (see above) or `CLINIC_LLM_PROVIDER=ollama` |
 
 The LLM routes messages, extracts booking details from sentences, and answers FAQs from the public knowledge base only.
 It sees no private data and has no tools; its output is validated by code; emergencies, identity, payment and access are code, not LLM.

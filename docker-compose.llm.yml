@@ -1,0 +1,35 @@
+# Optional: add a local, free LLM (Ollama) to the stack. Nothing to install, no API key.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.llm.yml up --build
+#
+# The first start downloads the model (about 2 GB for llama3.2), so it takes a few minutes. The clinic starts when the
+# model is ready. Other model:  CLINIC_LLM_MODEL=qwen2.5:3b docker compose -f ... up --build
+services:
+  ollama:
+    image: ollama/ollama:latest
+    environment:
+      MODEL: "${CLINIC_LLM_MODEL:-llama3.2}"
+    entrypoint:
+      - /bin/sh
+      - -c
+      - ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama pull "$$MODEL"; wait
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list | grep -q \"$$MODEL\""]
+      interval: 5s
+      timeout: 5s
+      retries: 1000
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+  clinic:
+    environment:
+      CLINIC_LLM_PROVIDER: ollama
+      CLINIC_LLM_BASE_URL: http://ollama:11434/v1
+      CLINIC_LLM_MODEL: "${CLINIC_LLM_MODEL:-llama3.2}"
+    depends_on:
+      ollama:
+        condition: service_healthy
+
+volumes:
+  ollama-models:

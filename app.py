@@ -3,6 +3,8 @@ Run:   uvicorn app:app --port 8000        then open http://localhost:8000   (API
 Needs: pip install -r requirements.txt   (the stdlib server.py still works with no packages at all)"""
 
 import json
+import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import parse_qs
 
@@ -15,7 +17,18 @@ from clinic.runtime import Runtime
 ROOT = Path(__file__).parent
 rt = Runtime(kb_folder=ROOT / "data" / "public_kb", log_path=ROOT / "logs" / "events.jsonl")
 
+
+@asynccontextmanager
+async def lifespan(_app):
+    # uvicorn prints the port *inside* the container; tell the person which address to open on their computer
+    port = os.environ.get("CLINIC_PORT", "8000")
+    mode = f"LLM: {rt.llm.name} ({rt.llm.model})" if rt.llm else "LLM: off (rule-based)"
+    print(f"\n  >>> Open http://localhost:{port} in your browser   |   {mode}\n", flush=True)
+    yield
+
+
 app = FastAPI(
+    lifespan=lifespan,
     title="Clinic AI Agents over CPaaS",
     description="Webhook for WhatsApp / SMS / voice messages, plus the endpoints used by the demo page.",
 )
