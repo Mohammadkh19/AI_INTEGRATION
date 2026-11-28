@@ -1,6 +1,6 @@
-# Clinic AI Agents over CPaaS
+﻿# Clinic AI Agents over CPaaS
 
-![CI](https://github.com/<your-user>/<repo>/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
+![CI](https://github.com/Mohammadkh19/AI_INTEGRATION/actions/workflows/ci.yml/badge.svg) ![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![License](https://img.shields.io/badge/license-MIT-green)
 
 A working multi-agent system for a clinic, built for the course *Selected AI Applications* (Mohammad Khashab, ID 96528).
 Patients write on **WhatsApp, SMS or voice**. The CPaaS sends every message to one webhook, and our runtime decides which
@@ -136,7 +136,7 @@ mocks in `systems.py`; replace them with real API calls. State is in memory, so 
 ```bash
 git init && git add . && git commit -m "Clinic AI agents over CPaaS"
 git branch -M main
-git remote add origin https://github.com/<your-user>/<repo>.git
+git remote add origin https://github.com/Mohammadkh19/AI_INTEGRATION.git
 git push -u origin main
 ```
 The CI starts by itself on push (Actions tab).
