@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "ruff>=0.6"
+      - run: ruff check .
+      - run: ruff format --check .
+
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Unit tests (agents, runtime, LLM layer over HTTP, FastAPI)
+        run: python -m unittest discover -s tests -t . -v
+      - name: Scenario evaluation (English, Arabic, Arabizi)
+        run: python evaluate.py
+      - name: Routing evaluation (rule-based baseline)
+        run: python eval_routing.py
+
+  stdlib-only:
+    # proves the core system needs no packages at all (FastAPI tests are skipped)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m unittest discover -s tests -t .
+      - run: python evaluate.py
+      - name: Start the standard-library server and call it
+        run: |
+          python server.py 8001 &
+          for i in $(seq 1 20); do curl -sf localhost:8001/health && break || sleep 0.5; done
+          curl -sf localhost:8001/webhook/whatsapp -H 'Content-Type: application/json' \
+            -d '{"from":"+9613111111","body":"How much is a cardiology visit?"}' | grep -q '\$60'
+
+  docker:
+    needs: [test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the image
+        run: docker build -t clinic-agents:ci .
+      - name: Run it and wait until it is healthy
+        run: |
+          docker run -d --name clinic -p 8000:8000 clinic-agents:ci
+          for i in $(seq 1 30); do
+            [ "$(docker inspect -f '{{.State.Health.Status}}' clinic)" = healthy ] && break
+            sleep 1
+          done
+          docker inspect -f '{{.State.Health.Status}}' clinic | grep -q healthy
+      - name: Call the webhook (English and Arabic)
+        run: |
+          curl -sf localhost:8000/webhook/whatsapp -H 'Content-Type: application/json' \
+            -d '{"from":"+9613111111","body":"How much is a cardiology visit?"}' | grep -q '\$60'
+          curl -sf localhost:8000/webhook/whatsapp -H 'Content-Type: application/json' \
+            -d '{"from":"+9613111111","body":"شو ساعات الدوام؟"}' | grep -q '08:00'
+      - name: Show logs if something failed
+        if: failure()
+        run: docker logs clinic
