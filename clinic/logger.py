@@ -1,4 +1,5 @@
 import json
+import sys
 import time
 from pathlib import Path
 
@@ -22,6 +23,8 @@ class EventLog:
         if self.path:
             with self.path.open("a", encoding="utf-8") as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+        if event == "llm_fallback":  # make provider problems (bad key, wrong model, quota) visible in the terminal
+            print(f"[LLM] {fields.get('step')} failed, using rules instead: {fields.get('error')}", file=sys.stderr, flush=True)
         return rec
 
     def of(self, event):

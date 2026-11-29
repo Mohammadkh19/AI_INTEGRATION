@@ -5,6 +5,8 @@
 A working multi-agent system for a clinic booking use case. Course: *Selected AI Applications* (Mohammad Khashab, ID 96528).
 Patients write on **WhatsApp, SMS or voice**; the CPaaS sends everything to one webhook; our runtime picks the right AI agent, or hands the chat to a person.
 
+![The web interface after the Arabic booking demo](docs/screenshot.png)
+
 ## Run it
 
 ```bash
@@ -12,6 +14,8 @@ docker compose up --build        # open http://localhost:8088  (other port: CLIN
 # or, without Docker:
 pip install -r requirements.txt && uvicorn app:app --port 8000
 ```
+
+**Try it in 2 minutes:** press the **Booking in Arabic** demo (it books an appointment, checks identity by SMS code and payment), then **Emergency and medical** (never answered by an AI), then **Human takes over** (reception replies in the same chat). The panel *What the system did* shows each decision.
 
 The page has guided demos, a phone mock-up, a live flow diagram, a reception console (a person answers a handed-off patient), metrics and a log.
 With a free local LLM (downloads Ollama and a model automatically, first start takes a few minutes):
@@ -55,7 +59,7 @@ Works rule-based with no internet. Set one provider (see `.env.example`) and the
 
 The LLM routes messages, extracts booking details from sentences, and answers FAQs from the public knowledge base only.
 It sees no private data and has no tools; its output is validated by code; emergencies, identity, payment and access are code, not LLM.
-If the provider fails the rules take over (circuit breaker after 3 failures). Routing accuracy of the rules alone on 40 messages: 75% (`python eval_routing.py`).
+Tested live with Gemini 2.5 Flash (OpenAI-compatible endpoint): a free-text request such as "my skin acts up, can someone see me next week after lunch?" is routed to the Booking agent with specialty and time of day extracted. If the provider fails the rules take over (circuit breaker after 3 failures). Routing accuracy of the rules alone on 40 messages: 75% (`python eval_routing.py`).
 
 ## Notes
 

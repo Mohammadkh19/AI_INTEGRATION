@@ -165,6 +165,9 @@ class OpenAICompatLLM(ChatLLM):
         self.api_key, self.base_url = api_key, base_url.rstrip("/")
 
     def _chat(self, system, user, max_tokens):
+        # "thinking" models (Gemini 2.5, o-series, ...) spend part of the budget on hidden reasoning; a tiny budget
+        # would come back empty. Our prompts ask for short answers, so a larger limit costs nothing extra.
+        max_tokens = max(max_tokens, 1024)
         body = {
             "model": self.model,
             "temperature": 0,

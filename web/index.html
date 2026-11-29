@@ -27,8 +27,9 @@ header button{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25
 #demoBar.on{display:flex}#demoBar b{color:#7ee0d3}#demoBar .step{font-size:12px;opacity:.7;white-space:nowrap}#demoBar span.cap{flex:1}
 #demoBar button{background:#1d4552;border-color:#2c5b6a;color:#fff}
 
-main{display:grid;grid-template-columns:400px minmax(360px,1fr) minmax(380px,1fr);gap:18px;padding:18px 22px;max-width:1750px;margin:auto;align-items:start}
-@media(max-width:1250px){main{grid-template-columns:400px 1fr}main .c3{grid-column:1/-1}}
+main{display:grid;grid-template-columns:400px minmax(380px,1fr);gap:18px;padding:18px 22px;max-width:1200px;margin:auto;align-items:start}
+.hint{background:#e9f6f4;border:1px solid #c9e9e4;border-radius:12px;padding:10px 14px;font-size:13.5px}.hint b{color:var(--teal2)}
+details.adv>summary{font-size:12px}details.adv[open]>summary{margin-bottom:12px}details.adv .sub{margin:14px 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
 @media(max-width:840px){main{grid-template-columns:1fr;padding:12px}}
 .col{display:grid;gap:18px;align-content:start}
 .card{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -101,10 +102,56 @@ ol.tr li i{font-style:normal;width:20px;text-align:center}ol.tr li.bad{backgroun
 .bars div{display:flex;align-items:center;gap:8px;font-size:12px;margin:3px 0}.bars em{font-style:normal;width:62px;color:var(--mut)}.bars i{display:block;height:9px;border-radius:5px;background:var(--c,var(--teal))}
 svg.spark{width:100%;height:46px;margin-top:6px}
 details summary{cursor:pointer;font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);font-weight:700}
-#log{margin-top:8px;max-height:260px;overflow:auto;font:12px ui-monospace,Consolas,monospace;display:grid;gap:2px}
+#log{margin-top:2px;max-height:320px;overflow:auto;font:12px ui-monospace,Consolas,monospace;display:grid;gap:2px}
 #log div{padding:2px 6px;border-radius:5px;background:#f6f9fa;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#log .e{background:var(--redbg)}#log .h{background:var(--amberbg)}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#14232c;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;opacity:0;pointer-events:none;transition:.25s}
 #toast.on{opacity:1}
+
+/* ===== visual polish ===== */
+body{background:radial-gradient(1100px 420px at 85% -80px,#d6efec 0,transparent 70%),radial-gradient(900px 400px at -10% 120px,#e3ecf8 0,transparent 70%),#f1f5f8;font-family:Inter,system-ui,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.003em}
+header{padding:16px 28px;background:linear-gradient(105deg,#083d3a 0%,#0c6a63 55%,#14948b 100%);box-shadow:0 4px 18px rgba(8,61,58,.25);position:relative}
+.logo{width:42px;height:42px;font-size:23px;border-radius:12px;background:rgba(255,255,255,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+header h1{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;font-weight:500;backdrop-filter:blur(4px)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:#9fb4b2}.pill.on::before{background:#5eeaa0;box-shadow:0 0 0 3px rgba(94,234,160,.25)}
+.pill.alert::before{display:none}
+header button{border-radius:20px;padding:7px 15px}
+main{grid-template-columns:400px minmax(0,1.15fr) minmax(0,1fr);gap:22px;padding:24px 28px 44px;max-width:2000px}
+@media(max-width:1380px){main{grid-template-columns:400px minmax(0,1fr)}main .c3{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:start}main .c3>.card:first-child{grid-column:1/-1}}
+@media(max-width:900px){main{grid-template-columns:1fr}main .c3{grid-template-columns:1fr}}.col{min-width:0}.sel select{min-width:0;width:50%}.col{gap:20px}
+.card{border-radius:18px;padding:18px 20px;box-shadow:0 1px 2px rgba(16,40,50,.05),0 10px 30px -12px rgba(16,40,50,.16);border:1px solid rgba(226,232,238,.8)}
+.card h2{font-size:12px;color:#51636f;margin-bottom:14px;font-weight:700}
+.card h2::before{content:"";width:4px;height:14px;border-radius:2px;background:linear-gradient(var(--teal),#35b3a8)}
+.hint{background:linear-gradient(100deg,#e4f5f2,#eef6fd);border:1px solid #cbe6e1;border-radius:16px;padding:13px 18px;font-size:14px;box-shadow:0 6px 18px -12px rgba(15,118,110,.5)}
+/* demos as small cards with an icon */
+.demos{gap:10px}
+.demos button{display:grid;grid-template-columns:38px 1fr;column-gap:11px;align-items:center;padding:11px 12px;border-radius:14px;border:1px solid #e3eaef;background:linear-gradient(#fff,#f8fbfc);transition:transform .15s,box-shadow .15s,border-color .15s}
+.demos button:hover{transform:translateY(-2px);border-color:#9fd6cf;box-shadow:0 8px 20px -10px rgba(15,118,110,.45);background:#fff}
+.demos button i{grid-row:span 2;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:19px;background:var(--ic,#dcf4f0)}
+.demos button b{font-size:13.5px}.demos button span{font-size:11.8px}
+/* phone */
+.phone{width:344px;border-radius:44px;padding:12px;background:linear-gradient(160deg,#1c2f3a,#0f1b22);box-shadow:0 24px 50px -18px rgba(8,30,40,.55),inset 0 0 0 2px #2b4351}
+.screen{border-radius:33px}
+.top{padding:13px 16px;box-shadow:0 2px 8px rgba(0,0,0,.18);z-index:1}
+.b{box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.me{background:linear-gradient(#e2fddb,#d4f7cb)}
+.inp{background:#f3f1ee}.inp input{box-shadow:inset 0 0 0 1px #e1ddd8}
+.inp button{background:linear-gradient(#12a08f,#0b6b5f);box-shadow:0 3px 8px rgba(11,107,95,.35)}
+.sel select{border-radius:12px;padding:9px 11px;background:#f8fbfc}
+/* steps and diagram */
+ol.tr{gap:7px}ol.tr li{padding:9px 12px;border-radius:12px;border-left:4px solid #d7e2e8;background:#f7fafb;line-height:1.4}
+ol.tr li.ok{border-left-color:var(--teal);background:#eaf8f5}ol.tr li.warn{border-left-color:var(--amber);background:#fff8e3}ol.tr li.bad{border-left-color:var(--red)}
+.node{border-radius:20px;padding:6px 13px;background:#fff;transition:all .25s}
+.node.on{background:linear-gradient(#e3f7f4,#d3f0eb);box-shadow:0 0 0 4px rgba(15,118,110,.13),0 4px 10px -4px rgba(15,118,110,.5)}
+.lane .lbl{width:66px;font-weight:600}
+.sms{background:linear-gradient(#131f26,#0d151a);border-radius:14px}
+.chips button{border-radius:16px}
+details.adv>summary{list-style:none;display:flex;align-items:center;gap:8px;color:#51636f;padding:2px 0}
+details.adv>summary::-webkit-details-marker{display:none}
+details.adv>summary::before{content:"▸";transition:transform .15s;color:var(--teal)}details.adv[open]>summary::before{transform:rotate(90deg)}
+button{border-radius:10px}
+#demoBar{background:linear-gradient(100deg,#0d2b34,#143f4b);padding:12px 28px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#demoBar span.cap b{font-size:15px}
 </style></head><body>
 
 <header>
@@ -138,16 +185,18 @@ details summary{cursor:pointer;font-size:11.5px;text-transform:uppercase;letter-
       <div id="chat"></div>
       <div class="inp"><input id="msg" placeholder="Type a message…" autocomplete="off" dir="auto"><button id="send" title="Send">➤</button></div>
     </div></div>
-    <div class="try" id="try"></div>
   </section>
+  <section class="card"><h2>Patient's SMS inbox <span class="n">verification codes arrive here</span></h2><div class="sms" id="sms"></div></section>
 </div>
 
-<!-- ============ column 2: inside the system ============ -->
+<!-- ============ right side: what to do, what happened ============ -->
 <div class="col">
+  <div class="hint"><b>Start here:</b> press a <b>▶ demo</b> below, or type a message in the phone. The steps below show how the system handled it.</div>
   <section class="card">
-    <h2>Guided demos <span class="n">runs the conversation for you, with explanations</span></h2>
+    <h2>Guided demos <span class="n">plays a conversation with explanations</span></h2>
     <div class="demos" id="demos"></div>
   </section>
+  <section class="card"><h2>What the system did <span class="n" id="ms"></span></h2><ol class="tr" id="trace"><li><i>💬</i><span class="mut">Send a message to see what the system did.</span></li></ol></section>
   <section class="card">
     <h2>Inside the system <span class="n">lights up for the last message</span></h2>
     <div class="flow">
@@ -159,27 +208,27 @@ details summary{cursor:pointer;font-size:11.5px;text-transform:uppercase;letter-
       <div class="lane"><span class="lbl">People</span><span class="node" id="n-human">Human handoff</span></div>
     </div>
   </section>
-  <section class="card"><h2>Steps for the last message <span class="n" id="ms"></span></h2><ol class="tr" id="trace"><li><i>💬</i><span class="mut">Send a message to see what the system did.</span></li></ol></section>
-  <section class="card"><h2>Patient's SMS inbox <span class="n">verification codes arrive here</span></h2><div class="sms" id="sms"></div></section>
-  <section class="card"><h2>Simulate the outside world</h2>
-    <div class="sim">
-      <button id="pay">💳<br>Payment gateway<br>confirms payment</button>
-      <button id="slow">⏱<br>Slow booking API<br>(minor error)</button>
-      <button id="bad">⚠️<br>Corrupt booking data<br>(major error)</button>
-    </div></section>
+  <section class="card"><h2>Example messages to try</h2><div class="try" id="try"></div></section>
 </div>
 
-<!-- ============ column 3: reception and metrics ============ -->
+<!-- ============ third column: reception, simulation, metrics, log ============ -->
 <div class="col c3">
-  <section class="card">
+  <section class="card" id="recCard">
     <h2>Reception console <span class="n" id="tkn"></span></h2>
     <div class="tks" id="tks"></div>
     <div id="thread" class="mut">Select a ticket to read the conversation and answer the patient.</div>
     <div class="row"><input id="hreply" placeholder="Reply to the patient as reception…" dir="auto"><button class="p" id="hsend">Reply</button></div>
     <div class="row" style="margin-top:6px"><button id="hres" style="flex:1">✔ Resolve and give the chat back to the AI</button></div>
   </section>
-  <section class="card"><h2>Metrics</h2><div class="kpis" id="kpis"></div><div class="bars" id="bars"></div><svg class="spark" id="spark" viewBox="0 0 200 46" preserveAspectRatio="none"></svg><div class="mut" style="font-size:11px">Response time of the last messages (ms)</div></section>
-  <section class="card"><details><summary>Event log (last 14)</summary><div id="log"></div></details></section>
+  <section class="card"><h2>Simulate the outside world <span class="n">breaks things on purpose</span></h2>
+    <div class="sim">
+      <button id="pay">💳<br>Payment gateway<br>confirms payment</button>
+      <button id="slow">⏱<br>Slow booking API<br>(minor error)</button>
+      <button id="bad">⚠️<br>Corrupt booking data<br>(major error)</button>
+    </div></section>
+  <section class="card"><h2>Metrics</h2>
+    <div class="kpis" id="kpis"></div><div class="bars" id="bars"></div><svg class="spark" id="spark" viewBox="0 0 200 46" preserveAspectRatio="none"></svg><div class="mut" style="font-size:11px">Response time of the last messages (ms)</div></section>
+  <section class="card"><h2>Event log <span class="n">last 14 events</span></h2><div id="log"></div></section>
 </div>
 </main>
 <div id="toast"></div>
@@ -261,7 +310,7 @@ function renderTickets(tk){const sig=JSON.stringify(tk)+sel;if(sig===last.tk)ret
  $('thread').className=t?'':'mut';$('thread').scrollTop=1e9;$('hsend').disabled=$('hres').disabled=!t}
 
 /* ---------- metrics ---------- */
-function renderMetrics(m){$('llm').textContent='LLM: '+(m.llm==='off'?'off · rule-based':m.llm);
+function renderMetrics(m){$('llm').textContent='LLM: '+(m.llm==='off'?'off · rule-based':m.llm);$('llm').classList.toggle('on',m.llm!=='off');
  $('kpis').innerHTML=[['Messages',m.messages],['Avg response',m.avg_ms+' ms'],['Handoff rate',m.handoff_rate+'%'],['Errors minor / major',m.minor_errors+' / '+m.major_errors]]
   .map(([a,b])=>`<div class="kpi"><b>${b}</b><span>${a}</span></div>`).join('');
  const max=Math.max(1,...Object.values(m.by_agent));
@@ -313,7 +362,8 @@ const DEMOS=[
   {as:R,say:"book general on "+FD,cap:"A normal booking first."},{as:R,say:"9am",cap:"Identity check."},{as:R,otp:1,cap:"Code typed."},
   {as:R,say:"pay",cap:"Payment link."},{as:R,pay:1,cap:"Gateway confirms."},{as:R,say:"paid",cap:"Booking confirmed."},
   {as:R,say:"cancel my appointment",cap:"The visit is more than 24 hours away, so the deposit is refunded, as the policy says."}]}];
-$('demos').innerHTML=DEMOS.map((d,i)=>`<button data-i="${i}"><b>▶ ${d.t}</b><span>${d.d}</span></button>`).join('');
+const DEMO_ICONS=[['🗓️','#dcf4f0'],['🚨','#fde8e6'],['🙋','#fff1d1'],['🛠️','#e6e9ff'],['🤖','#eadcff'],['↩️','#dcecff']];
+$('demos').innerHTML=DEMOS.map((d,i)=>`<button data-i="${i}"><i style="--ic:${(DEMO_ICONS[i]||DEMO_ICONS[0])[1]}">${(DEMO_ICONS[i]||DEMO_ICONS[0])[0]}</i><b>${d.t}</b><span>${d.d}</span></button>`).join('');
 document.querySelectorAll('#demos button').forEach(b=>b.onclick=()=>runDemo(+b.dataset.i));
 function setWho(sender,type='person'){$('who').value=sender+'|'+type;if($('who').value!==sender+'|'+type){}last={};chips();setChannelLook()}
 async function runDemo(i){const id=++demoRun,d=DEMOS[i];await post('/api/reset');sel=null;state={tickets:[],sms:[],transcript:[]};last={};
